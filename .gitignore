@@ -42,8 +42,14 @@ next-env.d.ts
 **/public/workbox-*.js.map
 **/public/worker-*.js.map
 
+.yarnrc
+.yarn
+
 # IDE
 .vscode
 
 # ENV
 .env*
+
+# Database
+data/*.json
