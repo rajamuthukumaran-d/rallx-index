@@ -2,32 +2,49 @@ import { readData, saveData } from "@/utils/jsonManager";
 import { Bookmark } from "../../../../data/type";
 import { sendResponse } from "@/utils/responseGenerator";
 import { NextRequest } from "next/server";
+import { validate } from "@/utils/validate";
+import { bookmarksRequiredValues } from "./constants";
 
 export const GET = async () => {
   const data = await readData("bookmark");
   return sendResponse({
-    data,
+    data: data?.bookmarks,
   });
 };
 
 export const POST = async (req: NextRequest) => {
   try {
-    const body: Bookmark = await req.json();
+    const body: {
+      newBookmarks: Bookmark[];
+    } = await req.json();
 
-    if (body?.link) {
-      const data = await readData("bookmark");
-      const bookmarks = [...(data?.bookmarks || []), body];
+    if (body?.newBookmarks?.length) {
+      const isValid = body.newBookmarks.reduce((acc, bookmark) => {
+        if (acc) {
+          return validate(bookmark, bookmarksRequiredValues);
+        }
 
-      saveData("bookmark", {
-        ...data,
-        bookmarks,
-      });
+        return acc;
+      }, true);
 
-      return sendResponse({
-        status: 201,
-        data: bookmarks,
-        message: "Bookmark saved successfully",
-      });
+      if (isValid) {
+        const data = await readData("bookmark");
+        const bookmarks = structuredClone(data?.bookmark || []);
+        body.newBookmarks.forEach((bookmark) => {
+          bookmarks.push(bookmark);
+        });
+
+        saveData("bookmark", {
+          ...data,
+          bookmarks,
+        });
+
+        return sendResponse({
+          status: 201,
+          data: bookmarks,
+          message: "Bookmark saved successfully",
+        });
+      }
     }
   } catch (err) {
     console.error(err);

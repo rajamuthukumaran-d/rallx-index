@@ -1,12 +1,12 @@
 import path from "path";
-import { promises as fs, writeFileSync } from "fs";
+import { promises as fs, writeFileSync, close } from "fs";
 import { DataFiles } from "../../data/type";
 import { isEmpty } from "lodash";
 
 export const saveData = (file: DataFiles, data: Record<string, any>) => {
   if (!isEmpty(data)) {
     const dataDir = path.join(process.cwd(), "data");
-    writeFileSync(`${dataDir}/${file}.json`, JSON.stringify(data));
+    fs.writeFile(`${dataDir}/${file}.json`, JSON.stringify(data));
   }
 };
 

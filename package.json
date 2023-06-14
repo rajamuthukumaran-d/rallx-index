@@ -7,8 +7,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "prettier": "prettier -w \"./**/*.{ts,tsx,js}\"",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "prepare": "husky install"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^6.4.0",
@@ -39,6 +41,8 @@
     "@storybook/react": "7.0.18",
     "@storybook/testing-library": "0.0.14-next.2",
     "eslint-plugin-storybook": "^0.6.12",
+    "husky": "^8.0.0",
+    "prettier": "^2.8.8",
     "storybook": "7.0.18"
   }
 }
