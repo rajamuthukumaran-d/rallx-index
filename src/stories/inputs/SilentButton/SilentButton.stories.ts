@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import Component from ".";
 
 const meta: Meta<typeof Component> = {
-  title: "Components/Inputs/SilentButton",
+  title: "Inputs/SilentButton",
   component: Component,
   tags: ["autodocs"],
 };

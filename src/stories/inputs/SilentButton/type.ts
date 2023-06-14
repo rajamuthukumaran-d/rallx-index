@@ -1,8 +1,11 @@
-import { IconProp, SizeProp } from "@fortawesome/fontawesome-svg-core";
+import { IconProp } from "@fortawesome/fontawesome-svg-core";
+import { ButtonHTMLAttributes } from "react";
+import { sizeToPx } from ".";
 
-export type ButtonProps = {
+export type SilentButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   name: string;
   icon: IconProp;
-  size?: SizeProp;
+  size?: keyof typeof sizeToPx;
   isDark?: boolean;
+  iconClass?: string;
 };

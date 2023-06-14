@@ -1,10 +1,10 @@
 /* eslint-disable @next/next/no-img-element */
 import React, { useMemo } from "react";
-import { DashIconProps } from "./type";
-import { ReactChild } from "@/types/common";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import clsx from "clsx";
 import { IconProp } from "@fortawesome/fontawesome-svg-core";
+import { DashIconProps } from "./type";
+import { ReactChild } from "@/types/common";
 
 const DashIcon: React.FC<DashIconProps & ReactChild> = ({
   icon,
@@ -28,7 +28,7 @@ const DashIcon: React.FC<DashIconProps & ReactChild> = ({
 
   let RenderIcon;
   const iconClass = clsx(
-    iconClassName ? iconClassName : "h-9 w-9",
+    iconClassName ? iconClassName : "md:h-9 md:w-9 h-6 w-6",
     "text-white"
   );
 
@@ -57,16 +57,16 @@ const DashIcon: React.FC<DashIconProps & ReactChild> = ({
   }
 
   return (
-    <div className="inline-flex flex-col justify-center items-center mx-2">
+    <div className="inline-flex flex-col justify-center items-center">
       <a
         title={name}
         href={link}
         target={openInNewTab ? "_blank" : undefined}
         rel="noopener noreferrer"
         className={clsx(
-          "rounded-full",
-          "inline-flex items-center justify-center transition-all",
-          !customSize && "h-20 w-20",
+          "rounded-full transition-all",
+          "inline-flex items-center justify-center",
+          !customSize && "md:h-20 md:w-20  h-12 w-12",
           !customBg && "bg-gray-700 hover:bg-gray-600",
           className
         )}
@@ -76,8 +76,9 @@ const DashIcon: React.FC<DashIconProps & ReactChild> = ({
       {showName && name && (
         <span
           className={clsx(
-            "leading-8 text-sm font-semibold",
+            "mt-1 text-xs md:text-sm font-semibold",
             isDark ? "text-white" : "text-black",
+            "truncate text-ellipsis md:max-w-[8rem] max-w-[5rem]",
             nameTagClassName
           )}
         >

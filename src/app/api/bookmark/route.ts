@@ -1,9 +1,9 @@
-import { readData, saveData } from "@/utils/jsonManager";
-import { Bookmark } from "../../../../data/type";
-import { sendResponse } from "@/utils/responseGenerator";
 import { NextRequest } from "next/server";
-import { validate } from "@/utils/validate";
+import { Bookmark } from "../../../../data/type";
 import { bookmarksRequiredValues } from "./constants";
+import { readData, saveData } from "@/utils/jsonManager";
+import { sendResponse } from "@/utils/responseGenerator";
+import { validate } from "@/utils/validate";
 
 export const GET = async () => {
   const data = await readData("bookmark");
