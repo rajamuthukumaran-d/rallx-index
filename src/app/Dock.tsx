@@ -1,10 +1,15 @@
-import DashIcon from "@/stories/inputs/DashIcon";
+import clsx from "clsx";
 import { Bookmark } from "../../data/type";
-import { BookmarkRes } from "./api/bookmark/constants";
+import DashIcon from "@/stories/inputs/DashIcon";
 
 const Dock: React.FC<{ bookmarks: Bookmark[] }> = ({ bookmarks }) => {
   return (
-    <div>
+    <div
+      className={clsx(
+        "grid grid-cols-4 lg:grid-cols-8",
+        "place-items-center gap-5"
+      )}
+    >
       {bookmarks.map((bookmark, index) => (
         <DashIcon
           key={index}

@@ -1,7 +1,7 @@
 import path from "path";
-import { promises as fs, writeFileSync, close } from "fs";
-import { DataFiles } from "../../data/type";
+import { promises as fs } from "fs";
 import { isEmpty } from "lodash";
+import { DataFiles } from "../../data/type";
 
 export const saveData = (file: DataFiles, data: Record<string, any>) => {
   if (!isEmpty(data)) {
