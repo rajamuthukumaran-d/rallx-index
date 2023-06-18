@@ -1,6 +1,6 @@
-import { IconType } from "@/types/icons";
 import { IconProp } from "@fortawesome/fontawesome-svg-core";
 import { ButtonHTMLAttributes } from "react";
+import { IconType } from "@/types/icons";
 
 export type DashIconProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   icon?: IconProp | string;
