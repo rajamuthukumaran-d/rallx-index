@@ -28,3 +28,10 @@ For Fedora, Redhat and other RPM servers,
  sudo dnf update
  sudo dnf install nodejs
 ```
+
+
+**THIS IS JUST A ALPHA VERSION MORE FEATURE COMMING SOON** 
+
+## Things in progress
+- Widgets for various services like Proxmox and Pihole
+- Change Wallpaper and select dark vs light mode
