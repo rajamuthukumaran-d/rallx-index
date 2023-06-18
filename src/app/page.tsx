@@ -2,7 +2,8 @@ import clsx from "clsx";
 import { HOST_URL } from "../../host_config";
 import Dock from "./Dock";
 import { BookmarkRes } from "./api/bookmark/constants";
-import BookmarkModification from "@/stories/components/BookmarkModification";
+import ManageBookmark from "./ManageBookmark";
+import SystemInfo from "./SystemInfo";
 
 const getBookmarks = async () => {
   try {
@@ -35,7 +36,8 @@ export default async function Home() {
       <div>
         <Dock bookmarks={bookmarks} />
       </div>
-      <BookmarkModification bookmarks={bookmarks} isDark />
+      <ManageBookmark bookmarks={bookmarks} />
+      <SystemInfo />
     </main>
   );
 }

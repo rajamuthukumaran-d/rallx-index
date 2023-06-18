@@ -32,15 +32,15 @@ const Dialog: React.FC<DialogProps> = ({
         className={clsx(
           "bg-gray-900 text-white",
           "m-6 rounded-3xl",
-          "grid gap-6 md:max-w-3xl md:min-w-[600px]",
+          "grid md:max-w-3xl md:min-w-[600px]",
           className
         )}
         onClick={(e) => {
           e.stopPropagation();
         }}
       >
-        <div className="text-2xl font-bold p-6">{title}</div>
-        <div className="max-h-[calc(100vh-300px)] overflow-auto p-6">
+        <div className="text-2xl font-bold px-6 pt-6 pb-3">{title}</div>
+        <div className="max-h-[calc(100vh-300px)] overflow-auto px-6 pb-3">
           {children}
         </div>
         <div className={clsx("flex justify-between p-6")}>

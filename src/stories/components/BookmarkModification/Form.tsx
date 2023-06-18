@@ -166,7 +166,7 @@ const Form: React.FC<BookmarkModificationFormProps> = ({
         })}
         {editing === null && (
           <Button
-            className="mt-6"
+            className="mt-3"
             variant="Text"
             disabled={!isValid}
             onClick={addNewBookmark}
