@@ -3,7 +3,6 @@ import { HOST_URL } from "../../host_config";
 import Dock from "./Dock";
 import { BookmarkRes } from "./api/bookmark/constants";
 import ManageBookmark from "./ManageBookmark";
-import SystemInfo from "./SystemInfo";
 
 const getBookmarks = async () => {
   try {
@@ -37,7 +36,6 @@ export default async function Home() {
         <Dock bookmarks={bookmarks} />
       </div>
       <ManageBookmark bookmarks={bookmarks} />
-      <SystemInfo />
     </main>
   );
 }

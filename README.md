@@ -1,34 +1,37 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+A simple dashboard for your home lab
 
 ## Getting Started
 
-First, run the development server:
+Setup nodejs in your server. If you are using Proxmox, you can create a new LCX container (If you don't know how to do it folow the steps mentioend in **Setting up node server** below) Then run following commands
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
+npm run build
+npm run start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Now you can access Rallx index in **{your_server_ip}:3000**
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Setting up node server
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+For Ubuntu & Debian servers,
 
-## Learn More
+```bash
+apt update && apt upgrade
+apt install nodejs
+```
 
-To learn more about Next.js, take a look at the following resources:
+For Fedora, Redhat and other RPM servers,
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+ sudo dnf clean all
+ sudo dnf check-update
+ sudo dnf update
+ sudo dnf install nodejs
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+**THIS IS JUST A ALPHA VERSION MORE FEATURE COMMING SOON** 
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+## Things in progress
+- Widgets for various services like Proxmox and Pihole
+- Change Wallpaper and select dark vs light mode
